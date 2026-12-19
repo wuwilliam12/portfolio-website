@@ -1,21 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
     <head>
         <meta charset="UTF-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>William Wu | Portfolio</title>
         <!--tutorial link: https://www.youtube.com/watch?v=ldwlOzRvYOU-->
-        <link rel="stylesheet" href="style.css" />
-        <link rel="stylesheet" href="mediaqueries.css" />
+        <link rel="stylesheet" href="css/theme.css" /><link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="css/mediaqueries.css" />
     </head>
-    <body> 
+    <body>
         <nav id="desktop-nav">
             <div class="logo">William Wu</div>
             <div>
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
@@ -31,7 +30,6 @@
                 </div>
                 <div class="menu-links">
                     <li><a href="#about" onclick="toggleMenu()">About</a></li>
-                    <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
                     <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
                     <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
                 </div>
@@ -43,36 +41,36 @@
             </div>
             <div class ="section__text">
                 <p class="section__text__p1">Hello, I'm</p>
-                <h1 class="title">William Wu</h1> 
+                <h1 class="title">William Wu</h1>
                 <p class="section__text__p2">Computer Science @ UT Austin</p>
                 <div class="btn-container">
                     <button class="btn btn-color-2" onclick="window.open('./assets/william-wu-resume.pdf')">Download CV</button>
                     <button class="btn btn-color-1" onclick="location.href='./#contact'">Contact Info</button>
                 </div>
-                <div id="socials-container"> 
-                    <img 
-                        src="./assets/linkedin.png" 
-                        alt="My LinkedIn Profile" 
-                        class="icon" 
-                        onclick="location.href='https://www.linkedin.com/in/william-wu12'" 
-                    /> 
-                    <img 
+                <div id="socials-container">
+                    <img
+                        src="./assets/linkedin.png"
+                        alt="My LinkedIn Profile"
+                        class="icon"
+                        onclick="location.href='https://www.linkedin.com/in/william-wu12'"
+                    />
+                    <img
                         src="./assets/github.png"
                         alt="My Github Profile"
                         class="icon"
-                        onclick="location.href='https://github.com/wuwilliam12'" 
+                        onclick="location.href='https://github.com/wuwilliam12'"
                     />
                 </div>
             </div>
         </section>
-        <section id="about"> 
+        <section id="about">
             <p class="section__text__p1">Get To Know More</p>
-            <h1 class="title">About Me</h1> 
+            <h1 class="title">About Me</h1>
             <div class="section-container">
                 <div class="section__pic-container">
                     <!--replace image-->
-                    <img 
-                        src="./assets/about-pic.png" 
+                    <img
+                        src="./assets/about-pic.png"
                         alt="Profile Picture"
                         class="about-pic"
                     />
@@ -80,17 +78,17 @@
                 <div class="about-details-container">
                     <div class="about-containers">
                         <div class="details-container">
-                            <img 
-                                src="./assets/experience.png" 
-                                alt="Experience Icon"
+                            <img
+                                src="./assets/education.png"
+                                alt="Areas of focus icon"
                                 class="icon"
                             />
-                            <h3>Experience</h3>
-                            <p>Technical Lead &amp; Instructor <br /> STEM &amp; software curricula</p>
+                            <h3>Focus</h3>
+                            <p>Software engineering<br />Systems, web &amp; robotics</p>
                         </div>
                         <div class="details-container">
-                            <img 
-                                src="./assets/education.png" 
+                            <img
+                                src="./assets/education.png"
                                 alt="Education Icon"
                                 class="icon"
                             />
@@ -100,202 +98,26 @@
                     </div>
                     <div class="text-container">
                         <p>
-                            I am a Computer Science student at The University of Texas at Austin with interests
-                            across full-stack web development, systems software, and robotics. As Technical Lead
-                            at iCode Memorial, I adapt and teach long-form courses in Python, web development,
-                            Java, VEX robotics, and more. I have co-built <strong>FitInNature</strong>, a data-driven
-                            web app for exploring national parks; led a team on an omnidirectional transport robot;
-                            and extended the <strong>Pintos</strong> educational OS with the shell, threads, virtual
-                            memory, file systems, and synchronization primitives. Coursework includes algorithms,
-                            data structures, computer architecture, operating systems, software engineering, and
-                            modern web applications.
+                            I&#8217;m a Computer Science student at The University of Texas at Austin interested in
+                            full-stack development, systems software, and robotics. I enjoy turning complex
+                            problems into useful products, from a national parks discovery app to an
+                            omnidirectional transport robot and operating system features. Explore the projects
+                            below to see what I built, the decisions behind each one, and my contributions.
                         </p>
                     </div>
                 </div>
             </div>
-            <img 
-                src="./assets/arrow.png" 
-                alt="Arrow icon" 
-                class="icon arrow" 
-                onclick="location.href='./#experience'"
-            />
-        </section>
-        <section id="experience">
-            <p class="section__text__p1">Explore My</p>
-            <h1 class="title">Experience</h1>
-            <div class="experience-details-container">
-                <div class="details-container experience-work-summary">
-                    <h2 class="experience-sub-title">Professional experience</h2>
-                    <p><strong>iCode Memorial</strong> — Technical Lead</p>
-                    <p class="job-meta">January 2023 – Present</p>
-                    <ul>
-                        <li>Adapted and taught 9-month courses (~10 students) in Python, web development (JavaScript, HTML/CSS, databases, graphic design), Scratch, VEX IQ robotics, and 3D printing.</li>
-                        <li>Guided students through websites, minigames, programs, and maze-solving robots; streamlined shared learning resources for other instructors.</li>
-                        <li>Developed advanced curricula in Java (app development) and VEX robotics for advanced and adult learners.</li>
-                    </ul>
-                    <p><strong>Self-Establish Community Robotics Camps</strong> — Organizer &amp; Instructor</p>
-                    <p class="job-meta">June 2022</p>
-                    <ul>
-                        <li>Organized two free 4-day summer robotics camps for children via community centers.</li>
-                        <li>Taught 1st–8th graders coding, robotics, and engineering using VEX IQ.</li>
-                    </ul>
-                </div>
-                <div class="about-containers">
-                    <div class="details-container">
-                        <h2 class="experience-sub-title">Languages &amp; frameworks</h2>
-                        <div class="article-container">
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>Java</h3>
-                                    <p>Experienced</p>
-                                </div>
-                            </article>
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>Python</h3>
-                                    <p>Experienced</p>
-                                </div>
-                            </article>
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>C / C++</h3>
-                                    <p>Experienced</p>
-                                </div>
-                            </article>
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>JavaScript</h3>
-                                    <p>Experienced</p>
-                                </div>
-                            </article>
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>HTML / CSS</h3>
-                                    <p>Experienced</p>
-                                </div>
-                            </article>
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>React</h3>
-                                    <p>Experienced</p>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
-                    <div class="details-container">
-                        <h2 class="experience-sub-title">Tools &amp; systems</h2>
-                        <div class="article-container">
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>SQL</h3>
-                                    <p>Experienced</p>
-                                </div>
-                            </article>
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>Flask</h3>
-                                    <p>Intermediate</p>
-                                </div>
-                            </article>
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>Git</h3>
-                                    <p>Experienced</p>
-                                </div>
-                            </article>
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>Linux</h3>
-                                    <p>Experienced</p>
-                                </div>
-                            </article>
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>Terminal / SSH</h3>
-                                    <p>Experienced</p>
-                                </div>
-                            </article>
-                            <article>
-                                <img 
-                                    src="./assets/checkmark.png" 
-                                    alt="Experience Icon"
-                                    class="icon"
-                                />
-                                <div>
-                                    <h3>Figma</h3>
-                                    <p>Intermediate</p>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <img 
-                src="./assets/arrow.png" 
-                alt="Arrow icon" 
-                class="icon arrow" 
+            <img
+                src="./assets/arrow.png"
+                alt="Arrow icon"
+                class="icon arrow"
                 onclick="location.href='./#projects'"
             />
         </section>
         <section id="projects">
-            <p class="section__text__p1">Browse My Recent</p>
+            <p class="section__text__p1">Selected work &middot; built with purpose</p>
             <h1 class="title">Projects</h1>
-            <div class="experience-details-container">
+            <div class="projects-grid">
                 <div class="about-containers">
                     <div class="details-container color-container">
                     <div class="article-container">
@@ -305,7 +127,7 @@
                             class="project-img"
                         />
                     </div>
-                    <h2 class="experience-sub-title project-title">FitInNature</h2>
+                    <h2 class="project-title">FitInNature</h2>
                     <p class="project-desc">
                         Co-developed a data-scraping web application to help people discover national parks, with
                         React, Python, and SQL. Includes search and sorting, pagination, a RESTful API, nearby
@@ -315,9 +137,9 @@
                     <div class="btn-container">
                         <button 
                             class="btn btn-color-2 project-btn" 
-                            onclick="location.href='https://github.com/wuwilliam12';"
+                            onclick="location.href='./projects/fitinnature.html';"
                         >
-                            GitHub
+                            View project
                         </button>
                     </div>
                     </div>
@@ -329,7 +151,7 @@
                             class="project-img"
                         />
                     </div>
-                    <h2 class="experience-sub-title project-title">Omnidirectional transport robot</h2>
+                    <h2 class="project-title">Omnidirectional transport robot</h2>
                     <p class="project-desc">
                         Led a team of three to design, build, and program an omnidirectional mobile robot as a
                         proof of concept for warehouses and hospitals. Work included a load-bearing chassis
@@ -338,9 +160,9 @@
                     <div class="btn-container">
                         <button 
                             class="btn btn-color-2 project-btn" 
-                            onclick="location.href='https://github.com/wuwilliam12';"
+                            onclick="location.href='./projects/omnidirectional-robot.html';"
                         >
-                            GitHub
+                            View project
                         </button>
                     </div>
                     </div>
@@ -352,7 +174,7 @@
                             class="project-img"
                         />
                     </div>
-                    <h2 class="experience-sub-title project-title">Pintos</h2>
+                    <h2 class="project-title">Pintos</h2>
                     <p class="project-desc">
                         Extended a teaching operating system: shell, threads, user programs, virtual memory,
                         system calls, and file systems, with synchronization using semaphores and locks.
@@ -360,9 +182,9 @@
                     <div class="btn-container">
                         <button 
                             class="btn btn-color-2 project-btn" 
-                            onclick="location.href='https://www.cs.utexas.edu/~ans/classes/cs439/projects/pintos/WWW/pintos.html';"
+                            onclick="location.href='./projects/pintos.html';"
                         >
-                            Course info
+                            View project
                         </button>
                     </div>
                     </div>
@@ -411,7 +233,6 @@
                 <div class="nav-links-container">
                     <ul class="nav-links">
                         <li><a href="#about">About</a></li>
-                        <li><a href="#experience">Experience</a></li>
                         <li><a href="#projects">Projects</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
@@ -419,6 +240,6 @@
             </nav>
             <p >Copyright &#169 William Wu. All Rights Reserved.</p>
         </footer>
-        <script src="script.js"></script>
+        <script src="js/main.js"></script>
     </body>
 </html>

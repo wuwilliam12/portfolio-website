@@ -1,0 +1,46 @@
+/* Theme tokens: edit these values to restyle the whole site. */
+:root {
+    color-scheme: light;
+    --color-page: #ffffff;
+    --color-surface: #fafafa;
+    --color-surface-raised: #ffffff;
+    --color-text: #171717;
+    --color-muted: #555555;
+    --color-accent: #353535;
+    --color-accent-hover: #111111;
+    --color-border: #a3a3a3;
+    --color-border-strong: #353535;
+    --color-tag: #f0f0f0;
+    --color-tag-text: #414141;
+    --font-body: "Poppins", sans-serif;
+    --font-size-small: 0.95rem;
+    --font-size-body: 1rem;
+    --font-size-heading: 3rem;
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+    --space-section: 2.5rem;
+    --content-width: 1180px;
+    --radius-card: 2rem;
+    --radius-panel: 1.5rem;
+    --radius-pill: 999px;
+    --border-width: 1px;
+    --transition-fast: 300ms ease;
+}
+
+/* Dark palette used by pages marked data-theme="dark". */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-page: #151515;
+    --color-surface: #202020;
+    --color-surface-raised: #252525;
+    --color-text: #f4f4f4;
+    --color-muted: #c0c0c0;
+    --color-accent: #e5e5e5;
+    --color-accent-hover: #ffffff;
+    --color-border: #666666;
+    --color-border-strong: #bdbdbd;
+    --color-tag: #353535;
+    --color-tag-text: #eeeeee;
+}

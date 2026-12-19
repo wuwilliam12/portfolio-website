@@ -1,7 +1,7 @@
 @media screen and (max-width: 1400px) {
     #profile {
-        height: 83vh;
-        margin-bottom: 6rem;
+        height: 76vh;
+        margin-bottom: 1rem;
     }
     .about-containers {
         flex-wrap: wrap;
@@ -15,11 +15,7 @@
     #hamburger-nav {
         display: flex;
     }
-    #experience, 
-    .experience-details-container {
-        margin-top: 2rem;
-    }
-    #profile, 
+    #profile,
     .section-container {
         display: block;
     }
@@ -32,6 +28,8 @@
     }
     section {
         margin: 0 5%;
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
     }
     .section__pic-container {
         width: 275px;
@@ -46,10 +44,11 @@
 @media screen and (max-width: 600px) {
     #contact, 
     footer {
-        height: 40vh;
+        height: auto;
+        min-height: 30vh;
     }
     #profile {
-        height: 83vh;
+        height: 74vh;
         margin-bottom: 0;
     }
     article {
@@ -70,9 +69,6 @@
     .contact-info-container p, 
     .nav-links li a{
         font-size: 1rem;
-    }
-    .experience-sub-title {
-        font-size: 1.25rem;
     }
     .logo {
         font-size: 1.5rem;
@@ -95,5 +91,15 @@
     }
     .text-container {
         text-align: justify;
+    }
+    .project-detail-grid {
+        grid-template-columns: 1fr;
+    }
+    .project-demo-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    #projects {
+        padding-top: 2rem;
     }
 }
