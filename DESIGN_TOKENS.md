@@ -2,7 +2,7 @@
 
 The shared design tokens live at the top of `css/theme.css` in `:root`. Change those values to update the site palette, font, common spacing, content width, borders, and corner radii. Component styles in `css/style.css` and `css/project.css` use shared tokens; use `var(--token-name)` when adding new styles instead of one-off color values.
 
-The active dark palette is applied with `data-theme="dark"` on the opening `<html>` tag across the homepage and project pages. An alternate light palette can be enabled with `data-theme="light"`. The same shared stylesheet is loaded by the homepage and project detail pages.
+The header toggle switches between dark and light palettes. `js/theme.js` remembers the choice in the browser, and dark mode is the default for first-time visitors.
 
 Common tokens include:
 

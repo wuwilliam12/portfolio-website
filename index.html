@@ -13,12 +13,13 @@
     <body>
         <nav id="desktop-nav">
             <div class="logo">William Wu</div>
-            <div>
+            <div class="desktop-nav-actions">
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
+                <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
             </div>
         </nav>
         <nav id="hamburger-nav">
@@ -35,6 +36,7 @@
                     <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
                 </div>
             </div>
+            <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
         </nav>
         <section id="profile">
             <div class ="section__text">
@@ -225,5 +227,6 @@
             <p >Copyright &#169 William Wu. All Rights Reserved.</p>
         </footer>
         <script src="js/main.js"></script>
+        <script src="js/theme.js"></script>
     </body>
 </html>

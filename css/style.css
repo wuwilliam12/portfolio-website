@@ -42,6 +42,30 @@ nav {
     height: 12vh;
 }
 
+.desktop-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.theme-toggle {
+    padding: 0.55rem 0.9rem;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.theme-toggle:hover {
+    background: var(--color-accent);
+    color: var(--color-page);
+    border-color: var(--color-accent);
+}
+
 .nav-links {
     gap: var(--space-4);
     list-style: none;
@@ -78,6 +102,10 @@ a:hover {
 .hamburger-menu {
     position: relative;
     display: inline-block;
+}
+
+#hamburger-nav {
+    gap: var(--space-2);
 }
 
 .hamburger-icon {
