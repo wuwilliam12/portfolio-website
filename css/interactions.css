@@ -4,7 +4,6 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-#profile .section__pic-container,
 #profile .section__text,
 .project-detail-header,
 .project-demo {

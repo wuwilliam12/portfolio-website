@@ -1,6 +1,6 @@
 @media screen and (max-width: 1400px) {
     #profile {
-        height: 76vh;
+        height: 52vh;
         margin-bottom: 1rem;
     }
     .about-containers {
@@ -15,26 +15,19 @@
     #hamburger-nav {
         display: flex;
     }
-    #profile,
-    .section-container {
+    #profile {
         display: block;
     }
     .arrow {
         display: none;
     }
-    section,
-    .section-container {
+    section {
         height: fit-content;
     }
     section {
         margin: 0 5%;
         padding-top: 1.5rem;
         padding-bottom: 1.5rem;
-    }
-    .section__pic-container {
-        width: 275px;
-        height: 275px;
-        margin: 0 auto 2 rem;
     }
     .about-containers {
         margin-top: 0;
@@ -48,7 +41,7 @@
         min-height: 30vh;
     }
     #profile {
-        height: 74vh;
+        height: 50vh;
         margin-bottom: 0;
     }
     article {
@@ -77,11 +70,6 @@
         flex-direction: column;
         gap: 0.5rem;
         text-align: center;
-    }
-    .section__pic-container {
-        width: auto;
-        height: 46vw;
-        justify-content: center;
     }
     .section__text__p2 {
         font-size: 1.25rem;

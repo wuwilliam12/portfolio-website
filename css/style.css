@@ -163,30 +163,20 @@ section {
     min-height: fit-content;
 }
 
-.section-container {
-    display: flex;
-}
-
 /* PROFILE SECTION */
 
 #profile {
     display: flex;
     justify-content: center;
-    gap: 5rem;
-    height: 72vh;
+    align-items: center;
+    height: 48vh;
     margin-bottom: 0;
-}
-
-.section__pic-container {
-    display: flex;
-    height: 400px;
-    width: 400px;
-    margin: auto 0;
 }
 
 .section__text {
     align-self: center;
     text-align: center;
+    max-width: 680px;
 }
 
 .section__text p {
@@ -278,24 +268,41 @@ section {
     position: relative;
 }
 
+.about-intro {
+    max-width: 760px;
+    margin: var(--space-3) auto;
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.about-personal-cards {
+    max-width: 1050px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.about-personal-cards h2 {
+    margin-bottom: var(--space-1);
+    font-size: 1.25rem;
+}
+
+.about-interests {
+    display: grid;
+    gap: 0.45rem;
+    padding-left: 1.2rem;
+    color: var(--color-muted);
+    text-align: left;
+}
+
 .about-containers {
     gap: 1.25rem;
     margin-bottom: 1.25rem;
     margin-top: 1.25rem;
 }
 
-.about-details-container {
-    justify-content: center;
-    flex-direction: column;
-}
-
-.about-containers, 
-.about-details-container {
+.about-containers {
     display: flex;
-}
-
-.about-pic {
-    border-radius: var(--radius-card);
 }
 
 .arrow {
@@ -312,17 +319,6 @@ section {
     border: var(--border-width) solid var(--color-border-strong);
     border-color: var(--color-border);
     text-align: center;
-}
-
-.section-container {
-    gap: 4rem;
-    height: auto;
-}
-
-.section__pic-container {
-    height: 400px;
-    width: 400px;
-    margin: auto 0;
 }
 
 /* PROJECT-FIRST PORTFOLIO */

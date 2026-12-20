@@ -37,9 +37,6 @@
             </div>
         </nav>
         <section id="profile">
-            <div class="section__pic-container">
-                <img src="./assets/profile-pic.png" alt="William Wu Profile Picture" /> <!-- Profile image -->
-            </div>
             <div class ="section__text">
                 <p class="section__text__p1">Hello, I'm</p>
                 <h1 class="title">William Wu</h1>
@@ -65,47 +62,33 @@
             </div>
         </section>
         <section id="about">
-            <p class="section__text__p1">Get To Know More</p>
-            <h1 class="title">About Me</h1>
-            <div class="section-container">
-                <div class="section__pic-container">
-                    <!-- About image -->
-                    <img
-                        src="./assets/about-pic.png"
-                        alt="Profile Picture"
-                        class="about-pic"
-                    />
+            <p class="section__text__p1">A little more about me</p>
+            <h1 class="title">Beyond the r&#233;sum&#233;</h1>
+            <div class="about-intro">
+                <p>
+                    I&#8217;m a Computer Science student at UT Austin who likes making useful things and learning
+                    how they work. I&#8217;m happiest when I can take an idea from sketch to something people can
+                    try, whether that means building a web app, working with hardware, or getting a system
+                    feature to behave.
+                </p>
+            </div>
+            <div class="about-containers about-personal-cards">
+                <div class="details-container">
+                    <h2>Outside of coding</h2>
+                    <ul class="about-interests">
+                        <li>Traditional and digital art</li>
+                        <li>Music</li>
+                        <li>Basketball, baseball, American football, and soccer</li>
+                        <li>Boxing and MMA</li>
+                    </ul>
                 </div>
-                <div class="about-details-container">
-                    <div class="about-containers">
-                        <div class="details-container">
-                            <img
-                                src="./assets/education.png"
-                                alt="Areas of focus icon"
-                                class="icon"
-                            />
-                            <h3>Focus</h3>
-                            <p>Software engineering<br />Systems, web &amp; robotics</p>
-                        </div>
-                        <div class="details-container">
-                            <img
-                                src="./assets/education.png"
-                                alt="Education Icon"
-                                class="icon"
-                            />
-                            <h3>Education</h3>
-                            <p>B.S. Computer Science <br /> UT Austin — May 2027 (GPA 3.65)</p>
-                        </div>
-                    </div>
-                    <div class="text-container">
-                        <p>
-                            I&#8217;m a Computer Science student at The University of Texas at Austin interested in
-                            full-stack development, systems software, and robotics. I enjoy turning complex
-                            problems into useful products, from a national parks discovery app to an
-                            omnidirectional transport robot and operating system features. Explore the projects
-                            below to see what I built, the process behind them, and my contributions.
-                        </p>
-                    </div>
+                <div class="details-container">
+                    <h2>Curious about</h2>
+                    <p>Full-stack products, operating systems, robotics, and how software meets the real world.</p>
+                </div>
+                <div class="details-container">
+                    <h2>Right now</h2>
+                    <p>B.S. Computer Science at UT Austin &middot; graduating May 2027</p>
                 </div>
             </div>
             <img
@@ -130,7 +113,7 @@
                     </div>
                     <h2 class="project-title">FitInNature</h2>
                     <ul class="project-desc project-highlights">
-                        <li>Co-developed a national parks discovery app ? React, Python, SQL</li>
+                        <li>Co-developed a national parks discovery app using React, Python, and SQL</li>
                         <li>Built search, sorting, pagination, and a REST API</li>
                         <li>Added trip planning tools, profiles, saved events, CI, and unit tests</li>
                     </ul>
