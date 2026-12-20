@@ -31,9 +31,9 @@ if (!project) {
     </section>
     <div class="project-detail-grid">
       <div>
-        <section class="project-detail-section"><h2>Project overview</h2><p>${project.overview}</p></section>
+        <section class="project-detail-section"><h2>Project overview</h2><ul>${list(project.overview)}</ul></section>
         <section class="project-detail-section"><h2>My contributions</h2><ul>${list(project.contribution)}</ul></section>
-        <section class="project-detail-section"><h2>What I learned</h2><p>${project.learning}</p></section>
+        <section class="project-detail-section"><h2>What I learned</h2><ul>${list(project.learning)}</ul></section>
       </div>
       ${project.links.length ? `<aside class="project-detail-aside"><h2>Project links</h2><div class="btn-container project-detail-links">${links}</div></aside>` : ""}
     </div>`;

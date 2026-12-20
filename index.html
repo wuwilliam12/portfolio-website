@@ -5,9 +5,10 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>William Wu | Portfolio</title>
-        <!--tutorial link: https://www.youtube.com/watch?v=ldwlOzRvYOU-->
-        <link rel="stylesheet" href="css/theme.css" /><link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="css/theme.css" />
+        <link rel="stylesheet" href="css/style.css" />
         <link rel="stylesheet" href="css/mediaqueries.css" />
+        <link rel="stylesheet" href="css/interactions.css" />
     </head>
     <body>
         <nav id="desktop-nav">
@@ -37,7 +38,7 @@
         </nav>
         <section id="profile">
             <div class="section__pic-container">
-                <img src="./assets/profile-pic.png" alt="William Wu Profile Picture" /> <!--replace profile pic-->
+                <img src="./assets/profile-pic.png" alt="William Wu Profile Picture" /> <!-- Profile image -->
             </div>
             <div class ="section__text">
                 <p class="section__text__p1">Hello, I'm</p>
@@ -68,7 +69,7 @@
             <h1 class="title">About Me</h1>
             <div class="section-container">
                 <div class="section__pic-container">
-                    <!--replace image-->
+                    <!-- About image -->
                     <img
                         src="./assets/about-pic.png"
                         alt="Profile Picture"
@@ -102,7 +103,7 @@
                             full-stack development, systems software, and robotics. I enjoy turning complex
                             problems into useful products, from a national parks discovery app to an
                             omnidirectional transport robot and operating system features. Explore the projects
-                            below to see what I built, the decisions behind each one, and my contributions.
+                            below to see what I built, the process behind them, and my contributions.
                         </p>
                     </div>
                 </div>
@@ -128,12 +129,11 @@
                         />
                     </div>
                     <h2 class="project-title">FitInNature</h2>
-                    <p class="project-desc">
-                        Co-developed a data-scraping web application to help people discover national parks, with
-                        React, Python, and SQL. Includes search and sorting, pagination, a RESTful API, nearby
-                        transportation suggestions, weather checks, user profiles, and saved events—supported by
-                        CI, unit tests, and documentation.
-                    </p>
+                    <ul class="project-desc project-highlights">
+                        <li>Co-developed a national parks discovery app ? React, Python, SQL</li>
+                        <li>Built search, sorting, pagination, and a REST API</li>
+                        <li>Added trip planning tools, profiles, saved events, CI, and unit tests</li>
+                    </ul>
                     <div class="btn-container">
                         <button 
                             class="btn btn-color-2 project-btn" 
@@ -152,11 +152,11 @@
                         />
                     </div>
                     <h2 class="project-title">Omnidirectional transport robot</h2>
-                    <p class="project-desc">
-                        Led a team of three to design, build, and program an omnidirectional mobile robot as a
-                        proof of concept for warehouses and hospitals. Work included a load-bearing chassis
-                        (up to ~200 lb), a two-speed transmission, and manual driving software in C.
-                    </p>
+                    <ul class="project-desc project-highlights">
+                        <li>Led a three-person team building an omnidirectional transport robot prototype</li>
+                        <li>Designed for warehouse and hospital loads up to ~200 lb</li>
+                        <li>Worked on the two-speed transmission and C driving software</li>
+                    </ul>
                     <div class="btn-container">
                         <button 
                             class="btn btn-color-2 project-btn" 
@@ -175,10 +175,11 @@
                         />
                     </div>
                     <h2 class="project-title">Pintos</h2>
-                    <p class="project-desc">
-                        Extended a teaching operating system: shell, threads, user programs, virtual memory,
-                        system calls, and file systems, with synchronization using semaphores and locks.
-                    </p>
+                    <ul class="project-desc project-highlights">
+                        <li>Extended an educational operating system with a shell and user programs</li>
+                        <li>Implemented threads, system calls, virtual memory, and file system features</li>
+                        <li>Used semaphores and locks to coordinate concurrent work</li>
+                    </ul>
                     <div class="btn-container">
                         <button 
                             class="btn btn-color-2 project-btn" 
@@ -198,7 +199,7 @@
             />
         </section>
         <section id="contact">
-            <!--update contact info-->
+            <!-- Contact details -->
             <p class="section__text__p1">Get in Touch</p>
             <h1 class="title">Contact Me</h1>
             <div class="contact-info-upper-container">

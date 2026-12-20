@@ -1,4 +1,4 @@
-/* Theme tokens: edit these values to restyle the whole site. */
+/* Theme colors and sizing */
 :root {
     color-scheme: light;
     --color-page: #ffffff;
@@ -29,7 +29,7 @@
     --transition-fast: 300ms ease;
 }
 
-/* Dark palette used by pages marked data-theme="dark". */
+/* Dark theme */
 :root[data-theme="dark"] {
     color-scheme: dark;
     --color-page: #151515;

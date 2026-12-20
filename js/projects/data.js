@@ -1,22 +1,21 @@
-// Add a project here, then create a small page that loads project.html with its slug.
-// Keep project facts specific to your own work; the detail page renders these fields.
+// Project content for detail pages
 window.projects = {
   fitinnature: {
     title: "FitInNature",
     category: "Full-stack web application",
     image: "../assets/project-1.png",
     alt: "FitInNature web application screenshot",
-    demo: { caption: "Preview of the FitInNature park discovery experience." },
-    summary: "A data-driven web app for discovering national parks and planning visits.",
-    overview: "FitInNature brings park discovery and trip planning into one place. The application combines scraped park information with search, filtering, and tools that help visitors plan around transportation and weather.",
+    demo: { caption: "FitInNature park discovery preview" },
+    summary: "National parks discovery and trip planning web app",
+    overview: ["Search and filtering across scraped national park information", "Transportation and weather tools for trip planning"],
     contribution: [
-      "Co-developed the application with a React frontend, Python services, and SQL-backed data.",
-      "Built search and sorting, pagination, and REST API functionality.",
-      "Contributed nearby transportation suggestions, weather checks, user profiles, and saved events.",
-      "Supported the project with CI, unit tests, and documentation."
+      "Co-developed React frontend, Python services, and SQL-backed data",
+      "Built search, sorting, pagination, and REST API features",
+      "Added nearby transportation suggestions, weather checks, profiles, and saved events",
+      "Added CI, unit tests, and documentation"
     ],
     technologies: ["React", "Python", "SQL", "REST API"],
-    learning: "This project brought together data collection, API design, and user-facing workflows. It gave me experience connecting several parts of a full-stack application into a coherent discovery experience.",
+    learning: ["Connected data collection, API design, and user workflows", "Full-stack feature integration for a discovery app"],
     links: []
   },
   "omnidirectional-robot": {
@@ -24,17 +23,17 @@ window.projects = {
     category: "Robotics · Team of three",
     image: "../assets/project-2.png",
     alt: "Omnidirectional transport robot",
-    demo: { caption: "Visual preview of the omnidirectional transport robot prototype." },
-    summary: "A mobile robot proof of concept for moving loads in warehouses and hospitals.",
-    overview: "Our team designed and built an omnidirectional robot intended to maneuver loads through constrained indoor spaces. The prototype focused on a load-bearing chassis, a two-speed transmission, and manual control.",
+    demo: { caption: "Omnidirectional transport robot prototype" },
+    summary: "Omnidirectional transport robot for warehouse and hospital loads",
+    overview: ["Indoor load-moving robot prototype", "Load-bearing chassis, two-speed transmission, and manual control"],
     contribution: [
-      "Led a three-person team through design, construction, and programming.",
-      "Worked on a chassis designed to carry loads up to approximately 200 lb.",
-      "Developed manual driving software in C and integrated it with the robot hardware.",
-      "Helped develop the two-speed transmission as part of the proof of concept."
+      "Led a three-person team through design, construction, and programming",
+      "Chassis designed for loads up to approximately 200 lb",
+      "Developed C manual driving software and integrated robot hardware",
+      "Helped develop the two-speed transmission"
     ],
     technologies: ["C", "Robotics", "Mechanical design", "Embedded systems"],
-    learning: "The project required coordinating software and mechanical decisions as one system. Testing a physical prototype made reliability, load handling, and clear team ownership central to the work.",
+    learning: ["Coordinated software and mechanical decisions", "Prioritized reliability, load handling, and clear team ownership"],
     links: []
   },
   pintos: {
@@ -42,16 +41,16 @@ window.projects = {
     category: "Operating systems",
     image: "../assets/project-3.png",
     alt: "Pintos operating system project",
-    demo: { caption: "Visual preview of the Pintos operating system project." },
-    summary: "Extensions to an educational operating system, from threads to virtual memory and file systems.",
-    overview: "Pintos is an educational operating system used to explore core OS concepts by implementing them. My work extended the system across kernel and user-program features, with synchronization used to coordinate concurrent operations.",
+    demo: { caption: "Pintos operating system project" },
+    summary: "Educational operating system extensions: threads, virtual memory, and file systems",
+    overview: ["Kernel and user-program extensions to an educational operating system", "Synchronization for concurrent operations"],
     contribution: [
-      "Implemented a shell and support for user programs and system calls.",
-      "Worked on threads, synchronization primitives, and coordination with semaphores and locks.",
-      "Extended virtual memory and file system functionality."
+      "Implemented shell, user program, and system call support",
+      "Built thread and synchronization features with semaphores and locks",
+      "Extended virtual memory and file system features"
     ],
     technologies: ["C", "Operating systems", "Virtual memory", "Synchronization"],
-    learning: "Pintos helped me understand how operating system abstractions connect to implementation details. Debugging across threads, memory, and file operations reinforced the importance of invariants and careful testing.",
+    learning: ["Connected operating system concepts to implementation", "Debugged across threads, memory, and file operations"],
     links: [{ label: "Pintos course information", href: "https://www.cs.utexas.edu/~ans/classes/cs439/projects/pintos/WWW/pintos.html" }]
   }
 };

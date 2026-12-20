@@ -92,13 +92,6 @@
     .text-container {
         text-align: justify;
     }
-    .project-detail-grid {
-        grid-template-columns: 1fr;
-    }
-    .project-demo-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
     #projects {
         padding-top: 2rem;
     }

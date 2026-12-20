@@ -1,4 +1,4 @@
-/* Shared project detail page components. */
+/* Project detail styles */
 
 .project-detail {
     max-width: calc(var(--content-width) - 130px);
@@ -114,4 +114,15 @@
     border-radius: var(--radius-pill);
     background: var(--color-tag);
     color: var(--color-tag-text);
+}
+
+@media screen and (max-width: 600px) {
+    .project-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-demo-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
