@@ -6,6 +6,133 @@
     padding: 3rem 1.5rem 5rem;
 }
 
+.project-archive {
+    max-width: calc(var(--content-width) - 130px);
+    min-height: 65vh;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+}
+
+.project-template-note {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    color: var(--color-muted);
+    text-align: center;
+}
+
+.project-archive-header {
+    margin: 0 auto 3rem;
+    text-align: center;
+}
+
+.project-archive-header > p:last-child {
+    color: var(--color-muted);
+}
+
+.archive-entry {
+    border-top: 1px solid var(--color-border);
+}
+
+.archive-entry:last-child {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.archive-entry summary {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) minmax(12rem, auto);
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem 0;
+    color: var(--color-text);
+    cursor: pointer;
+    list-style: none;
+}
+
+.archive-entry summary::-webkit-details-marker {
+    display: none;
+}
+
+.archive-entry summary::after {
+    content: "+";
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    color: var(--color-accent);
+    font-size: 1.5rem;
+}
+
+.archive-entry[open] summary::after {
+    content: "−";
+}
+
+.archive-number,
+.archive-format {
+    color: var(--color-muted);
+    font-size: var(--font-size-small);
+}
+
+.archive-name {
+    font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+    font-weight: 600;
+}
+
+.archive-entry-content {
+    max-width: 48rem;
+    padding: 0 0 1.5rem 4rem;
+    color: var(--color-muted);
+    line-height: 1.65;
+}
+
+.archive-entry-content a,
+.project-archive-link {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.project-archive-link {
+    font-size: 1.1rem;
+}
+
+.project-archive-link span {
+    display: inline-block;
+    transition: transform 180ms ease;
+}
+
+.project-archive-link:hover span {
+    transform: translateX(4px);
+}
+
+.extra-projects > p {
+    margin-top: 0.35rem;
+    color: var(--color-muted);
+    font-size: var(--font-size-small);
+}
+
+@media screen and (max-width: 600px) {
+    .archive-entry summary {
+        grid-template-columns: 2rem minmax(0, 1fr) auto;
+        gap: 0.6rem;
+    }
+
+    .archive-format {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .archive-entry summary::after {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+    }
+
+    .archive-entry-content {
+        padding-left: 2.6rem;
+    }
+}
+
 .project-detail-back {
     display: inline-block;
     margin-bottom: 2.5rem;

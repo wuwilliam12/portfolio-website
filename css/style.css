@@ -155,7 +155,6 @@ a:hover {
 
 .hamburger-icon.open span:first-child {
     transform: rotate(45deg) translate(10px, 5px);
-    
 }
 
 .hamburger-icon.open span:nth-child(2) {
@@ -387,6 +386,7 @@ article .icon {
 
 #projects .about-containers {
     align-items: stretch;
+    gap: 1.5rem;
 }
 
 #projects .color-container {
@@ -402,6 +402,53 @@ article .icon {
 
 #projects .project-desc {
     flex: 1;
+}
+
+#projects .project-format {
+    margin-top: 0;
+    text-align: center;
+}
+
+.extra-projects {
+    max-width: var(--content-width);
+    margin: 2.5rem auto 0;
+}
+
+.extra-projects > h2 {
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+}
+
+.extra-project {
+    margin-top: 0.85rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    color: var(--color-muted);
+}
+
+.extra-project summary {
+    color: var(--color-text);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.extra-project summary span {
+    margin-left: 0.5rem;
+    color: var(--color-muted);
+    font-size: var(--font-size-small);
+    font-weight: 400;
+}
+
+.extra-project ul {
+    margin: 0.8rem 0;
+    padding-left: 1.4rem;
+    line-height: 1.6;
+}
+
+.extra-project a {
+    color: var(--color-accent);
 }
 
 .color-container {

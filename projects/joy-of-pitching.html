@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The Joy of Pitching project by William Wu.">
+    <title>The Joy of Pitching | William Wu</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/mediaqueries.css">
+    <link rel="stylesheet" href="../css/interactions.css">
+</head>
+<body>
+    <nav id="desktop-nav">
+        <a class="logo" href="../index.html">William Wu</a>
+        <ul class="nav-links"><li><a href="../index.html#about">About</a></li><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#contact">Contact</a></li></ul>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+    </nav>
+    <nav id="hamburger-nav">
+        <a class="logo" href="../index.html">William Wu</a>
+        <div class="hamburger-menu">
+            <div class="hamburger-icon" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+            <div class="menu-links"><li><a href="../index.html#about" onclick="toggleMenu()">About</a></li><li><a href="../index.html#projects" onclick="toggleMenu()">Projects</a></li><li><a href="../index.html#contact" onclick="toggleMenu()">Contact</a></li></div>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+    </nav>
+    <main class="project-detail project-template">
+        <a class="project-detail-back" href="../index.html#projects">&larr; All projects</a>
+        <header class="project-detail-header">
+            <p class="section__text__p1">Web application</p>
+            <h1 class="title">The Joy of Pitching</h1>
+        </header>
+        <section class="project-template-note"><p>Project details will be added here.</p></section>
+    </main>
+    <footer><p>Copyright &#169; William Wu. All Rights Reserved.</p></footer>
+    <script src="../js/main.js"></script>
+    <script src="../js/theme.js"></script>
+</body>
+</html>

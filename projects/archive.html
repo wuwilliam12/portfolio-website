@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Additional robotics and systems projects by William Wu.">
+    <title>Project Archive | William Wu</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/mediaqueries.css">
+    <link rel="stylesheet" href="../css/interactions.css">
+</head>
+<body>
+    <nav id="desktop-nav">
+        <a class="logo" href="../index.html">William Wu</a>
+        <ul class="nav-links">
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+    </nav>
+    <nav id="hamburger-nav">
+        <a class="logo" href="../index.html">William Wu</a>
+        <div class="hamburger-menu">
+            <div class="hamburger-icon" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+            <div class="menu-links">
+                <li><a href="../index.html#about" onclick="toggleMenu()">About</a></li>
+                <li><a href="../index.html#projects" onclick="toggleMenu()">Projects</a></li>
+                <li><a href="../index.html#contact" onclick="toggleMenu()">Contact</a></li>
+            </div>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+    </nav>
+    <main class="project-archive">
+        <a class="project-detail-back" href="../index.html#projects">&larr; Back to projects</a>
+        <header class="project-archive-header">
+            <p class="section__text__p1">More work &middot; experiments &amp; engineering</p>
+            <h1 class="title">Project archive</h1>
+            <p>Additional projects in robotics and systems.</p>
+        </header>
+        <section class="archive-list" aria-label="Archived projects">
+            <details class="archive-entry">
+                <summary><span class="archive-number">01</span><span class="archive-name">Omnidirectional transport robot</span><span class="archive-format">Robotics &middot; C, embedded systems</span></summary>
+                <div class="archive-entry-content">
+                    <ul>
+                        <li>Led a three-person team building an omnidirectional transport robot prototype</li>
+                        <li>Designed for warehouse and hospital loads up to approximately 200 lb</li>
+                        <li>Worked on the two-speed transmission and C driving software</li>
+                    </ul>
+                    <a href="./omnidirectional-robot.html">View project details &rarr;</a>
+                </div>
+            </details>
+            <details class="archive-entry">
+                <summary><span class="archive-number">02</span><span class="archive-name">Pintos</span><span class="archive-format">Operating systems &middot; C</span></summary>
+                <div class="archive-entry-content">
+                    <ul>
+                        <li>Extended an educational operating system with a shell and user programs</li>
+                        <li>Implemented threads, system calls, virtual memory, and file system features</li>
+                        <li>Used semaphores and locks to coordinate concurrent work</li>
+                    </ul>
+                    <a href="./pintos.html">View project details &rarr;</a>
+                </div>
+            </details>
+        </section>
+    </main>
+    <footer><p>Copyright &#169; William Wu. All Rights Reserved.</p></footer>
+    <script src="../js/main.js"></script>
+    <script src="../js/theme.js"></script>
+</body>
+</html>
