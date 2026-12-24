@@ -16,7 +16,9 @@
         display: flex;
     }
     #profile {
-        display: block;
+        display: flex;
+        min-height: 380px;
+        height: 50vh;
     }
     .arrow {
         display: none;
@@ -41,7 +43,8 @@
         min-height: 30vh;
     }
     #profile {
-        height: 50vh;
+        height: auto;
+        min-height: 50svh;
         margin-bottom: 0;
     }
     article {

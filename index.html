@@ -39,13 +39,15 @@
             <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
         </nav>
         <section id="profile">
+            <canvas class="webgl-canvas" aria-hidden="true"></canvas>
             <div class ="section__text">
                 <p class="section__text__p1">Hello, I'm</p>
                 <h1 class="title">William Wu</h1>
                 <p class="section__text__p2">Computer Science @ UT Austin</p>
+                <p class="hero-intro">I build useful software, explore systems, and bring ideas to life across web and hardware.</p>
                 <div class="btn-container">
                     <button class="btn btn-color-2" onclick="window.open('./assets/william-wu-resume.pdf')">Download CV</button>
-                    <button class="btn btn-color-1" onclick="location.href='./#contact'">Contact Info</button>
+                    <a class="btn btn-color-1" href="#projects">Explore projects</a>
                 </div>
                 <div id="socials-container">
                     <img
@@ -62,43 +64,6 @@
                     />
                 </div>
             </div>
-        </section>
-        <section id="about">
-            <p class="section__text__p1">A little more about me</p>
-            <h1 class="title">Beyond the r&#233;sum&#233;</h1>
-            <div class="about-intro">
-                <p>
-                    I&#8217;m a Computer Science student at UT Austin who likes making useful things and learning
-                    how they work. I&#8217;m happiest when I can take an idea from sketch to something people can
-                    try, whether that means building a web app, working with hardware, or getting a system
-                    feature to behave.
-                </p>
-            </div>
-            <div class="about-containers about-personal-cards">
-                <div class="details-container">
-                    <h2>Outside of coding</h2>
-                    <ul class="about-interests">
-                        <li>Traditional and digital art</li>
-                        <li>Music</li>
-                        <li>Basketball, baseball, American football, and soccer</li>
-                        <li>Boxing and MMA</li>
-                    </ul>
-                </div>
-                <div class="details-container">
-                    <h2>Curious about</h2>
-                    <p>Full-stack products, operating systems, robotics, and how software meets the real world.</p>
-                </div>
-                <div class="details-container">
-                    <h2>Right now</h2>
-                    <p>B.S. Computer Science at UT Austin &middot; graduating May 2027</p>
-                </div>
-            </div>
-            <img
-                src="./assets/arrow.png"
-                alt="Arrow icon"
-                class="icon arrow"
-                onclick="location.href='./#projects'"
-            />
         </section>
         <section id="projects">
             <p class="section__text__p1">Selected work &middot; built with purpose</p>
@@ -151,6 +116,37 @@
                 onclick="location.href='./#contact'"
             />
         </section>
+        <section id="about">
+            <p class="section__text__p1">A little more about me</p>
+            <h1 class="title">Beyond the r&#233;sum&#233;</h1>
+            <div class="about-intro">
+                <p>
+                    I&#8217;m a Computer Science student at UT Austin who likes making useful things and learning
+                    how they work. I&#8217;m happiest when I can take an idea from sketch to something people can
+                    try, whether that means building a web app, working with hardware, or getting a system
+                    feature to behave.
+                </p>
+            </div>
+            <div class="about-containers about-personal-cards">
+                <div class="details-container">
+                    <h2>Outside of coding</h2>
+                    <ul class="about-interests">
+                        <li>Traditional and digital art</li>
+                        <li>Music</li>
+                        <li>Basketball, baseball, American football, and soccer</li>
+                        <li>Boxing and MMA</li>
+                    </ul>
+                </div>
+                <div class="details-container">
+                    <h2>Curious about</h2>
+                    <p>Full-stack products, operating systems, robotics, and how software meets the real world.</p>
+                </div>
+                <div class="details-container">
+                    <h2>Right now</h2>
+                    <p>B.S. Computer Science at UT Austin &middot; graduating May 2027</p>
+                </div>
+            </div>
+        </section>
         <section id="contact">
             <!-- Contact details -->
             <p class="section__text__p1">Get in Touch</p>
@@ -195,6 +191,7 @@
             <p >Copyright &#169 William Wu. All Rights Reserved.</p>
         </footer>
         <script src="js/main.js"></script>
+        <script src="js/webgl.js"></script>
         <script src="js/theme.js"></script>
     </body>
 </html>

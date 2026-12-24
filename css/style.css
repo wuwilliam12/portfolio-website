@@ -196,8 +196,30 @@ section {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 48vh;
+    height: 50vh;
+    min-height: 340px;
     margin-bottom: 0;
+}
+
+#profile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#profile .section__text {
+    position: relative;
+    z-index: 1;
+}
+
+.webgl-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.55;
 }
 
 .section__text {
@@ -217,6 +239,14 @@ section {
 .section__text__p2 {
     font-size: 1.75rem;
     margin-bottom: var(--space-2);
+}
+
+.hero-intro {
+    max-width: 540px;
+    margin: 0 auto var(--space-2);
+    font-size: 1rem;
+    font-weight: 400 !important;
+    line-height: 1.6;
 }
 
 .title {
@@ -250,11 +280,15 @@ section {
 }
 
 .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-weight: 600;
     transition: all var(--transition-fast);
     padding: var(--space-2);
     width: 8rem;
     border-radius: var(--radius-card);
+    text-align: center;
 }
 
 .btn-color-1,
@@ -374,7 +408,7 @@ article .icon {
 
 #projects {
     position: relative;
-    padding-top: var(--space-section);
+    padding-top: 1.5rem;
     padding-bottom: var(--space-section);
     height: auto;
 }
