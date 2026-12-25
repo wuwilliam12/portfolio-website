@@ -12,7 +12,9 @@
     --color-border-strong: #353535;
     --color-tag: #f0f0f0;
     --color-tag-text: #414141;
-    --font-body: "Poppins", sans-serif;
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-body: "Manrope", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
     --font-size-small: 0.95rem;
     --font-size-body: 1rem;
     --font-size-heading: 3rem;

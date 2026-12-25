@@ -73,6 +73,7 @@
 .archive-format {
     color: var(--color-muted);
     font-size: var(--font-size-small);
+    font-family: var(--font-mono);
 }
 
 .archive-name {
@@ -241,6 +242,8 @@
     border-radius: var(--radius-pill);
     background: var(--color-tag);
     color: var(--color-tag-text);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
 }
 
 @media screen and (max-width: 600px) {
