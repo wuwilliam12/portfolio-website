@@ -84,9 +84,10 @@
         let destroyed = false;
 
         function resize() {
-            const bounds = root.getBoundingClientRect();
+            const rootBounds = root.getBoundingClientRect();
             const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-            canvas.style.height = `${bounds.height}px`;
+            canvas.style.height = `${rootBounds.height}px`;
+            const bounds = canvas.getBoundingClientRect();
             canvas.width = Math.max(1, Math.round(bounds.width * ratio));
             canvas.height = Math.max(1, Math.round(bounds.height * ratio));
             gl.viewport(0, 0, canvas.width, canvas.height);
