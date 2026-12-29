@@ -1,7 +1,8 @@
 @media screen and (max-width: 1400px) {
     #profile {
-        height: 52vh;
-        margin-bottom: 1rem;
+        height: calc(100vh - 12vh);
+        height: calc(100svh - 12svh);
+        margin-bottom: 0;
     }
     .about-containers {
         flex-wrap: wrap;
@@ -17,8 +18,16 @@
     }
     #profile {
         display: flex;
-        min-height: 380px;
-        height: 50vh;
+        min-height: 28rem;
+        height: calc(100vh - 12vh);
+        height: calc(100svh - 12svh);
+    }
+    #profile .section__text {
+        width: min(570px, 68%);
+    }
+    #projects,
+    #about {
+        scroll-snap-align: start;
     }
     .arrow {
         display: none;
@@ -43,9 +52,13 @@
         min-height: 30vh;
     }
     #profile {
+        min-height: 0;
         height: auto;
-        min-height: 50svh;
+        min-height: calc(100svh - 12svh);
         margin-bottom: 0;
+    }
+    #profile .section__text {
+        width: 100%;
     }
     article {
         font-size: 1rem;
