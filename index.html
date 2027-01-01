@@ -11,8 +11,8 @@
         <link rel="stylesheet" href="css/interactions.css" />
     </head>
     <body>
-        <div class="hero-stage" id="top">
-        <canvas class="webgl-canvas" data-scene="hero" aria-hidden="true"></canvas>
+        <canvas class="webgl-canvas" id="ocean-scene-canvas" aria-hidden="true"></canvas>
+        <div class="hero-stage" id="top" data-stage="tide-pools">
         <nav id="desktop-nav">
             <div class="logo" data-content="site.brand"></div>
             <div class="desktop-nav-actions">
@@ -40,6 +40,10 @@
             </div>
             <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
         </nav>
+        <div class="stage-label" aria-label="Stage 1 of 4: Tide pools">
+            <span class="stage-index">01 / 04</span>
+            <span class="stage-name">Tide pools</span>
+        </div>
         <section id="profile">
             <div class ="section__text">
                 <p class="section__text__p1" data-content="hero.eyebrow" data-interactive-id="hero-eyebrow"></p>
@@ -57,8 +61,11 @@
             </div>
         </section>
         </div>
-        <section id="projects" class="webgl-section">
-            <canvas class="webgl-canvas" data-scene="projects" aria-hidden="true"></canvas>
+        <section id="projects" class="webgl-section" data-stage="beach-surf">
+            <div class="stage-label" aria-label="Stage 2 of 4: Beach and surf">
+                <span class="stage-index">02 / 04</span>
+                <span class="stage-name">Beach / surf</span>
+            </div>
             <p class="section__text__p1" data-content="projects.eyebrow"></p>
             <h1 class="title" data-content="projects.title"></h1>
             <div class="projects-grid">
@@ -68,8 +75,11 @@
                 <p data-content="projects.archiveNote"></p>
             </div>
         </section>
-        <section id="about" class="webgl-section">
-            <canvas class="webgl-canvas" data-scene="about" aria-hidden="true"></canvas>
+        <section id="about" class="webgl-section" data-stage="coral-shallows">
+            <div class="stage-label" aria-label="Stage 3 of 4: Coral reef and shallows">
+                <span class="stage-index">03 / 04</span>
+                <span class="stage-name">Coral reef / shallows</span>
+            </div>
             <p class="section__text__p1" data-content="about.eyebrow"></p>
             <h1 class="title" data-content="about.title"></h1>
             <div class="about-intro">
@@ -90,7 +100,11 @@
                 </div>
             </div>
         </section>
-        <section id="contact">
+        <section id="contact" data-stage="deep-sea">
+            <div class="stage-label" aria-label="Stage 4 of 4: Deep sea">
+                <span class="stage-index">04 / 04</span>
+                <span class="stage-name">Deep sea</span>
+            </div>
             <!-- Contact details -->
             <p class="section__text__p1" data-content="contact.eyebrow"></p>
             <h1 class="title" data-content="contact.title"></h1>
@@ -135,8 +149,8 @@
         </footer>
         <script src="js/main.js"></script>
         <script src="js/content.js"></script>
+        <script src="js/theme.js"></script>
         <script src="js/webgl/hero-scene.js"></script>
         <script src="js/webgl.js"></script>
-        <script src="js/theme.js"></script>
     </body>
 </html>

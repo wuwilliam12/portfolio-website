@@ -10,7 +10,8 @@ const initialTheme = savedTheme === "light" || savedTheme === "dark"
   ? savedTheme
   : document.documentElement.dataset.theme || "dark";
 
-function setTheme(theme) {
+function setTheme(theme, emitChange = true) {
+  const previousTheme = document.documentElement.dataset.theme || null;
   document.documentElement.dataset.theme = theme;
   const nextTheme = theme === "dark" ? "light" : "dark";
 
@@ -22,9 +23,15 @@ function setTheme(theme) {
   try {
     localStorage.setItem("portfolio-theme", theme);
   } catch {}
+
+  if (emitChange && previousTheme && previousTheme !== theme) {
+    window.dispatchEvent(new CustomEvent("portfolio:themechange", {
+      detail: { theme, previousTheme, duration: 900 }
+    }));
+  }
 }
 
-setTheme(initialTheme);
+setTheme(initialTheme, false);
 
 themeButtons.forEach((button) => {
   button.addEventListener("click", () => {

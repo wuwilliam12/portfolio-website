@@ -4,7 +4,11 @@
 window.portfolioWebGLScene = {
     vertexSource: `
         attribute vec2 a_position;
-        void main() { gl_Position = vec4(a_position, 0.0, 1.0); }
+        varying vec2 v_uv;
+        void main() {
+            gl_Position = vec4(a_position, 0.0, 1.0);
+            v_uv = (a_position + 1.0) * 0.5;
+        }
     `,
     fragmentSource: `
         precision mediump float;
@@ -53,25 +57,51 @@ window.portfolioWebGLScene = {
             color = mix(color, tealColor, clamp(teal * 0.72, 0.0, 0.72));
             color = mix(color, vec3(0.9, 0.76, 0.55), pointerGlow);
 
-            vec3 projectsBase = mix(vec3(0.018, 0.027, 0.052), vec3(0.88, 0.90, 0.93), u_lightTheme);
-            vec3 projectsColor = mix(vec3(0.07, 0.19, 0.39), vec3(0.38, 0.51, 0.63), u_lightTheme);
-            vec3 aboutBase = mix(vec3(0.008, 0.010, 0.020), vec3(0.83, 0.85, 0.88), u_lightTheme);
-            vec3 aboutColor = mix(vec3(0.12, 0.12, 0.24), vec3(0.42, 0.39, 0.49), u_lightTheme);
-            vec3 projectsScene = projectsBase + projectsColor * (blue * 0.35 + violet * 0.28 + teal * 0.12);
-            vec3 aboutScene = aboutBase + aboutColor * (blue * 0.22 + violet * 0.18 + teal * 0.08);
-            color = mix(color, projectsScene, step(0.5, u_sceneMode));
-            color = mix(color, aboutScene, step(1.5, u_sceneMode));
+            if (u_sceneMode > 0.5 && u_sceneMode < 1.5) {
+                // Beach / surf: a bright shore with slow, broken wave bands.
+                vec3 sand = mix(vec3(0.39, 0.31, 0.20), vec3(0.88, 0.78, 0.59), u_lightTheme);
+                vec3 sea = mix(vec3(0.035, 0.18, 0.25), vec3(0.24, 0.53, 0.59), u_lightTheme);
+                float wave = sin(point.y * 13.0 + sin(point.x * 1.8 + t) * 1.8 - t * 2.0);
+                float surf = smoothstep(0.35, 0.72, wave);
+                float foam = smoothstep(0.76, 0.92, wave) * 0.22;
+                color = mix(sand, sea, surf * 0.82);
+                color = mix(color, mix(vec3(0.58, 0.72, 0.70), vec3(0.94, 0.96, 0.89), u_lightTheme), foam);
+                color += teal * 0.025;
+            } else if (u_sceneMode > 1.5 && u_sceneMode < 2.5) {
+                // Coral reef / shallows: turquoise water with colorful reef pockets.
+                vec3 lagoon = mix(vec3(0.015, 0.15, 0.19), vec3(0.34, 0.68, 0.64), u_lightTheme);
+                vec3 reef = mix(vec3(0.06, 0.39, 0.39), vec3(0.25, 0.56, 0.48), u_lightTheme);
+                vec3 coral = mix(vec3(0.46, 0.20, 0.24), vec3(0.77, 0.40, 0.34), u_lightTheme);
+                float reefShape = clamp(blue * 0.48 + teal * 0.58 + violet * 0.23, 0.0, 0.9);
+                color = mix(lagoon, reef, reefShape);
+                color = mix(color, coral, clamp(violet * 0.42, 0.0, 0.35));
+                color += vec3(0.025, 0.07, 0.06) * (0.5 + 0.5 * sin(point.y * 8.0 + t));
+            } else if (u_sceneMode > 2.5) {
+                // Deep sea: near-black water and sparse bioluminescent blooms.
+                vec3 abyss = mix(vec3(0.004, 0.012, 0.027), vec3(0.11, 0.22, 0.29), u_lightTheme);
+                vec3 glow = mix(vec3(0.025, 0.32, 0.46), vec3(0.25, 0.53, 0.59), u_lightTheme);
+                float bloom = clamp(blue * 0.18 + teal * 0.12 + violet * 0.08, 0.0, 0.25);
+                float shafts = pow(max(0.0, sin(point.x * 2.4 + t * 0.5)), 12.0) * max(0.0, point.y - 0.35) * 0.08;
+                color = abyss + glow * (bloom + shafts);
+            }
 
             gl_FragColor = vec4(color, 1.0);
         }
     `,
+    scenes: {
+        "tide-pools": { mode: 0, label: "Tide pools" },
+        "beach-surf": { mode: 1, label: "Beach / surf" },
+        "coral-shallows": { mode: 2, label: "Coral reef / shallows" },
+        "deep-sea": { mode: 3, label: "Deep sea" }
+    },
     uniformNames: ["u_resolution", "u_pointer", "u_time", "u_lightTheme", "u_sceneMode"],
     draw(gl, uniforms, frame) {
         gl.uniform2f(uniforms.u_resolution, frame.width, frame.height);
         gl.uniform2f(uniforms.u_pointer, frame.pointer[0], frame.pointer[1]);
         gl.uniform1f(uniforms.u_time, frame.time);
         gl.uniform1f(uniforms.u_lightTheme, frame.theme === "light" ? 1 : 0);
-        gl.uniform1f(uniforms.u_sceneMode, frame.scene === "about" ? 2 : frame.scene === "projects" ? 1 : 0);
+        const sceneMode = this.scenes[frame.scene]?.mode || 0;
+        gl.uniform1f(uniforms.u_sceneMode, sceneMode);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 };

@@ -1,60 +1,39 @@
-/* Generic WebGL runtime. Replace js/webgl/hero-scene.js to change the scene visuals. */
+/* Shared WebGL compositor: each stage renders to an FBO, then scene FBOs blend to the canvas. */
 (function () {
     const scene = window.portfolioWebGLScene;
-    const canvases = [...document.querySelectorAll(".webgl-canvas[data-scene]")];
-    if (!scene || !canvases.length) return;
+    const canvas = document.querySelector("#ocean-scene-canvas");
+    if (!scene || !canvas) return;
 
-    const renderers = canvases.map(createRenderer).filter(Boolean);
+    const gl = canvas.getContext("webgl", {
+        alpha: true,
+        antialias: false,
+        depth: false,
+        powerPreference: "low-power"
+    });
+    if (!gl) {
+        canvas.hidden = true;
+        return;
+    }
 
-    window.portfolioWebGL = {
-        setPointer(x, y, sceneName) {
-            renderers.forEach((renderer) => {
-                if (!sceneName || renderer.name === sceneName) renderer.setPointer(x, y);
-            });
-        },
-        pause(sceneName) {
-            renderers.forEach((renderer) => {
-                if (!sceneName || renderer.name === sceneName) renderer.pause();
-            });
-        },
-        resume(sceneName) {
-            renderers.forEach((renderer) => {
-                if (!sceneName || renderer.name === sceneName) renderer.resume();
-            });
-        },
-        destroy() { renderers.forEach((renderer) => renderer.destroy()); }
-    };
-
-    function createRenderer(canvas) {
-        const gl = canvas.getContext("webgl", {
-            alpha: true,
-            antialias: false,
-            depth: false,
-            powerPreference: "low-power"
-        });
-        if (!gl) {
-            canvas.hidden = true;
+    function compile(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            gl.deleteShader(shader);
             return null;
         }
+        return shader;
+    }
 
-        function compile(type, source) {
-            const shader = gl.createShader(type);
-            gl.shaderSource(shader, source);
-            gl.compileShader(shader);
-            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-                gl.deleteShader(shader);
-                return null;
-            }
-            return shader;
-        }
-
-        const vertex = compile(gl.VERTEX_SHADER, scene.vertexSource);
-        const fragment = compile(gl.FRAGMENT_SHADER, scene.fragmentSource);
+    function createProgram(vertexSource, fragmentSource) {
+        const vertex = compile(gl.VERTEX_SHADER, vertexSource);
+        const fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
         if (!vertex || !fragment) {
-            canvas.hidden = true;
+            if (vertex) gl.deleteShader(vertex);
+            if (fragment) gl.deleteShader(fragment);
             return null;
         }
-
         const program = gl.createProgram();
         gl.attachShader(program, vertex);
         gl.attachShader(program, fragment);
@@ -63,102 +42,302 @@
         gl.deleteShader(fragment);
         if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
             gl.deleteProgram(program);
-            canvas.hidden = true;
             return null;
         }
+        return program;
+    }
 
-        const buffer = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const sceneProgram = createProgram(scene.vertexSource, scene.fragmentSource);
+    const compositeProgram = createProgram(scene.vertexSource, `
+        precision mediump float;
+        uniform sampler2D u_fromScene;
+        uniform sampler2D u_toScene;
+        uniform float u_transition;
+        varying vec2 v_uv;
+        void main() {
+            vec4 fromColor = texture2D(u_fromScene, v_uv);
+            vec4 toColor = texture2D(u_toScene, v_uv);
+            gl_FragColor = mix(fromColor, toColor, u_transition);
+        }
+    `);
+    if (!sceneProgram || !compositeProgram) {
+        canvas.hidden = true;
+        if (sceneProgram) gl.deleteProgram(sceneProgram);
+        if (compositeProgram) gl.deleteProgram(compositeProgram);
+        return;
+    }
+
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+
+    const scenePosition = gl.getAttribLocation(sceneProgram, "a_position");
+    const sceneUniforms = Object.fromEntries(scene.uniformNames.map((name) => [name, gl.getUniformLocation(sceneProgram, name)]));
+    const compositePosition = gl.getAttribLocation(compositeProgram, "a_position");
+    const compositeUniforms = {
+        from: gl.getUniformLocation(compositeProgram, "u_fromScene"),
+        to: gl.getUniformLocation(compositeProgram, "u_toScene"),
+        mix: gl.getUniformLocation(compositeProgram, "u_transition")
+    };
+
+    function bindQuad(program, position) {
         gl.useProgram(program);
-        const position = gl.getAttribLocation(program, "a_position");
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
         gl.enableVertexAttribArray(position);
         gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-        const uniforms = Object.fromEntries(scene.uniformNames.map((name) => [name, gl.getUniformLocation(program, name)]));
-        const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const root = canvas.closest(".hero-stage, .webgl-section") || canvas.parentElement;
-        let pointer = [0.72, 0.55];
-        let frame = 0;
-        let start = performance.now();
-        let visible = false;
-        let destroyed = false;
+    }
 
-        function resize() {
-            const rootBounds = root.getBoundingClientRect();
-            const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-            canvas.style.height = `${rootBounds.height}px`;
-            const bounds = canvas.getBoundingClientRect();
-            canvas.width = Math.max(1, Math.round(bounds.width * ratio));
-            canvas.height = Math.max(1, Math.round(bounds.height * ratio));
-            gl.viewport(0, 0, canvas.width, canvas.height);
+    function createTarget() {
+        const texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        const framebuffer = gl.createFramebuffer();
+        return { texture, framebuffer, width: 0, height: 0 };
+    }
+
+    const targets = [createTarget(), createTarget()];
+
+    function resizeTarget(target, width, height) {
+        if (target.width === width && target.height === height) return;
+        target.width = width;
+        target.height = height;
+        gl.bindTexture(gl.TEXTURE_2D, target.texture);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, target.texture, 0);
+    }
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let pointer = [0.72, 0.55];
+    let frame = 0;
+    let start = performance.now();
+    let stageVisible = false;
+    let manuallyPaused = false;
+    let destroyed = false;
+    let activeScene = "tide-pools";
+    let fromScene = activeScene;
+    let toScene = activeScene;
+    let activeTheme = document.documentElement.dataset.theme || "dark";
+    let fromTheme = activeTheme;
+    let toTheme = activeTheme;
+    let transitionStart = 0;
+    let transitionDuration = 900;
+    let transitioning = false;
+
+    function canRender() {
+        return stageVisible && !manuallyPaused && !document.hidden && !destroyed;
+    }
+
+    function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+        const width = Math.max(1, Math.round(window.innerWidth * ratio));
+        const height = Math.max(1, Math.round(window.innerHeight * ratio));
+        if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+        }
+        targets.forEach((target) => resizeTarget(target, width, height));
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+
+    function renderScene(target, sceneName, themeName, now) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
+        gl.viewport(0, 0, target.width, target.height);
+        bindQuad(sceneProgram, scenePosition);
+        scene.draw(gl, sceneUniforms, {
+            width: target.width,
+            height: target.height,
+            pointer,
+            time: motionPreference.matches ? 0 : (now - start) / 1000,
+            theme: themeName,
+            scene: sceneName
+        });
+    }
+
+    function composite(fromTarget, toTarget, progress) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        bindQuad(compositeProgram, compositePosition);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, fromTarget.texture);
+        gl.uniform1i(compositeUniforms.from, 0);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, toTarget.texture);
+        gl.uniform1i(compositeUniforms.to, 1);
+        gl.uniform1f(compositeUniforms.mix, progress);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+
+    function draw(now) {
+        frame = 0;
+        if (!canRender() || gl.isContextLost()) return;
+
+        if (transitioning) {
+            renderScene(targets[0], fromScene, fromTheme, now);
+            renderScene(targets[1], toScene, toTheme, now);
+            const progress = transitionDuration <= 0 ? 1 : Math.min(1, (now - transitionStart) / transitionDuration);
+            composite(targets[0], targets[1], progress);
+            if (progress >= 1) {
+                activeScene = toScene;
+                activeTheme = toTheme;
+                transitioning = false;
+            }
+        } else {
+            renderScene(targets[0], activeScene, activeTheme, now);
+            composite(targets[0], targets[0], 1);
         }
 
-        function draw(now) {
+        if (!motionPreference.matches || transitioning) frame = requestAnimationFrame(draw);
+    }
+
+    function render() {
+        if (!frame && canRender()) frame = requestAnimationFrame(draw);
+    }
+
+    function setScene(sceneName, duration = 900) {
+        if (!scene.scenes?.[sceneName] || sceneName === toScene) return;
+        fromScene = transitioning ? toScene : activeScene;
+        fromTheme = transitioning ? toTheme : activeTheme;
+        toScene = sceneName;
+        toTheme = document.documentElement.dataset.theme || activeTheme;
+        transitionDuration = motionPreference.matches ? 0 : Math.max(0, duration);
+        transitionStart = performance.now();
+        transitioning = transitionDuration > 0 && (fromScene !== toScene || fromTheme !== toTheme);
+        if (!transitioning) {
+            activeScene = toScene;
+            activeTheme = toTheme;
+        }
+        render();
+    }
+
+    function setTheme(themeName, duration = 900) {
+        if ((themeName !== "light" && themeName !== "dark") || themeName === toTheme) return;
+        fromScene = transitioning ? toScene : activeScene;
+        toScene = fromScene;
+        fromTheme = transitioning ? toTheme : activeTheme;
+        toTheme = themeName;
+        transitionDuration = motionPreference.matches ? 0 : Math.max(0, duration);
+        transitionStart = performance.now();
+        transitioning = transitionDuration > 0 && fromTheme !== toTheme;
+        if (!transitioning) {
+            activeScene = toScene;
+            activeTheme = toTheme;
+        }
+        render();
+    }
+
+    function setPointer(x, y) {
+        pointer = [Math.max(0, Math.min(1, x)), Math.max(0, Math.min(1, 1 - y))];
+        render();
+    }
+
+    function setStageVisible(value) {
+        stageVisible = value;
+        canvas.classList.toggle("is-active", canRender());
+        if (!canRender() && frame) {
+            cancelAnimationFrame(frame);
             frame = 0;
-            if (destroyed || !visible || gl.isContextLost()) return;
-            gl.useProgram(program);
-            scene.draw(gl, uniforms, {
-                width: canvas.width,
-                height: canvas.height,
-                pointer,
-                time: motionPreference.matches ? 0 : (now - start) / 1000,
-                theme: document.documentElement.dataset.theme,
-                scene: canvas.dataset.scene
-            });
-            if (!motionPreference.matches) frame = requestAnimationFrame(draw);
-        }
-
-        function render() {
-            if (!frame && visible && !destroyed) frame = requestAnimationFrame(draw);
-        }
-
-        function setPointer(x, y) {
-            pointer = [Math.max(0, Math.min(1, x)), Math.max(0, Math.min(1, 1 - y))];
+        } else {
             render();
         }
+    }
 
-        const observer = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            canvas.classList.toggle("is-active", visible);
-            if (!visible && frame) cancelAnimationFrame(frame);
-            else render();
-        }, { threshold: 0.01 });
-        observer.observe(root);
+    function onResize() { resize(); render(); }
+    function onMotionChange() {
+        start = performance.now();
+        if (motionPreference.matches && transitioning) {
+            activeScene = toScene;
+            activeTheme = toTheme;
+            transitioning = false;
+        }
+        render();
+    }
+    function onContextLost(event) {
+        event.preventDefault();
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+    }
+    function onContextRestored() { resize(); render(); }
 
-        const onResize = () => { resize(); render(); };
-        const onMotionChange = () => { start = performance.now(); render(); };
-        const onContextLost = (event) => {
-            event.preventDefault();
+    resize();
+    window.addEventListener("resize", onResize, { passive: true });
+    motionPreference.addEventListener?.("change", onMotionChange);
+    canvas.addEventListener("webglcontextlost", onContextLost);
+    canvas.addEventListener("webglcontextrestored", onContextRestored);
+
+    let visibilityFrame = 0;
+    let activeStage = document.documentElement.dataset.stage || null;
+    function updateStage() {
+        visibilityFrame = 0;
+        const stage = document.elementsFromPoint(Math.round(window.innerWidth / 2), Math.round(window.innerHeight / 2))
+            .map((element) => element.closest?.("[data-stage]"))
+            .find(Boolean);
+        const nextStage = stage?.dataset.stage;
+        if (nextStage && nextStage !== activeStage) {
+            const previousStage = activeStage;
+            activeStage = nextStage;
+            document.documentElement.dataset.stage = nextStage;
+            const duration = 900;
+            setScene(nextStage, duration);
+            window.dispatchEvent(new CustomEvent("portfolio:stagechange", {
+                detail: { stage: nextStage, previousStage, element: stage, duration }
+            }));
+        }
+        setStageVisible(Boolean(stage));
+    }
+    function onThemeChange(event) {
+        setTheme(event.detail?.theme || document.documentElement.dataset.theme || "dark");
+    }
+    function scheduleStageUpdate() {
+        if (!visibilityFrame) visibilityFrame = requestAnimationFrame(updateStage);
+    }
+
+    window.addEventListener("scroll", scheduleStageUpdate, { passive: true });
+    window.addEventListener("resize", scheduleStageUpdate, { passive: true });
+    document.addEventListener("visibilitychange", scheduleStageUpdate);
+    window.addEventListener("portfolio:themechange", onThemeChange);
+    scheduleStageUpdate();
+
+    window.portfolioWebGL = {
+        setPointer,
+        setScene,
+        setTheme,
+        pause(sceneName) {
+            if (sceneName && sceneName !== activeScene && sceneName !== toScene) return;
+            manuallyPaused = true;
+            canvas.classList.remove("is-active");
             if (frame) cancelAnimationFrame(frame);
             frame = 0;
-        };
-        const onContextRestored = () => { resize(); render(); };
-        window.addEventListener("resize", onResize, { passive: true });
-        motionPreference.addEventListener?.("change", onMotionChange);
-        canvas.addEventListener("webglcontextlost", onContextLost);
-        canvas.addEventListener("webglcontextrestored", onContextRestored);
-        resize();
-
-        return {
-            name: canvas.dataset.scene,
-            setPointer,
-            pause() {
-                visible = false;
-                if (frame) cancelAnimationFrame(frame);
-                frame = 0;
-            },
-            resume() { visible = true; render(); },
-            destroy() {
-                destroyed = true;
-                observer.disconnect();
-                if (frame) cancelAnimationFrame(frame);
-                window.removeEventListener("resize", onResize);
-                motionPreference.removeEventListener?.("change", onMotionChange);
-                canvas.removeEventListener("webglcontextlost", onContextLost);
-                canvas.removeEventListener("webglcontextrestored", onContextRestored);
-                gl.deleteBuffer(buffer);
-                gl.deleteProgram(program);
-            }
-        };
-    }
+        },
+        resume(sceneName) {
+            if (sceneName && sceneName !== activeScene && sceneName !== toScene) return;
+            manuallyPaused = false;
+            canvas.classList.toggle("is-active", canRender());
+            render();
+        },
+        destroy() {
+            destroyed = true;
+            if (frame) cancelAnimationFrame(frame);
+            if (visibilityFrame) cancelAnimationFrame(visibilityFrame);
+            window.removeEventListener("scroll", scheduleStageUpdate);
+            window.removeEventListener("resize", scheduleStageUpdate);
+            window.removeEventListener("resize", onResize);
+            document.removeEventListener("visibilitychange", scheduleStageUpdate);
+            window.removeEventListener("portfolio:themechange", onThemeChange);
+            motionPreference.removeEventListener?.("change", onMotionChange);
+            canvas.removeEventListener("webglcontextlost", onContextLost);
+            canvas.removeEventListener("webglcontextrestored", onContextRestored);
+            targets.forEach((target) => {
+                gl.deleteFramebuffer(target.framebuffer);
+                gl.deleteTexture(target.texture);
+            });
+            gl.deleteBuffer(buffer);
+            gl.deleteProgram(sceneProgram);
+            gl.deleteProgram(compositeProgram);
+        }
+    };
 })();
